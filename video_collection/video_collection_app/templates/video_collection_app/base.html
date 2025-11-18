@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Video Collection</title>
+    <link rel="stylesheet" href="https://unpkg.com/sakura.css/css/sakura.css" type="text/css">
+</head>
+<body>
+
+    <h1>Video Collection</h1>
+    
+    <!-- Navigation -->
+    <nav>
+        <a href="{% url 'video_list' %}">Home</a>
+    </nav>
+    
+    <!-- Display Django messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    
+    <!-- Page content goes here -->
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>

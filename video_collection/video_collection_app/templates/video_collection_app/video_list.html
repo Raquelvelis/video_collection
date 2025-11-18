@@ -1,0 +1,48 @@
+{% extends 'video_collection_app/base.html' %}
+
+{% block content %}
+
+<h2>Videos</h2>
+
+<!-- Search form -->
+<form method="GET">
+    {{ search_form.as_p }}
+    <button type="submit">Search</button>
+    <a href="{% url 'video_list' %}">Clear</a>
+</form>
+
+<!-- Form to add new video -->
+<h3>Add New Video</h3>
+<form method="POST">
+    {% csrf_token %}
+    {{ new_video_form.as_p }}
+    <button type="submit">Add Video</button>
+</form>
+
+<!-- List of videos -->
+<h3>Video List</h3>
+{% if videos %}
+    <ul>
+    {% for video in videos %}
+        <li>
+            <!-- Video name as link to detail page -->
+            <a href="{% url 'video_detail' video.pk %}">{{ video.name }}</a>
+            
+            <!-- Embedded YouTube player -->
+            <iframe width="420" height="315" 
+                src="https://www.youtube.com/embed/{{ video.video_id }}" 
+                frameborder="0" allowfullscreen>
+            </iframe>
+            
+            <!-- Show notes if they exist -->
+            {% if video.notes %}
+                <p>{{ video.notes }}</p>
+            {% endif %}
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No videos found. Add one above!</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'video_collection_app/base.html' %}
+
+{% block content %}
+
+<h2>{{ video.name }}</h2>
+
+<!-- Display all video information -->
+<div class="video-detail">
+    
+    <!-- Embedded YouTube player -->
+    <iframe width="560" height="315" 
+        src="https://www.youtube.com/embed/{{ video.video_id }}" 
+        frameborder="0" allowfullscreen>
+    </iframe>
+    
+    <!-- Video details -->
+    <div class="video-info">
+        <p><strong>Video ID:</strong> {{ video.video_id }}</p>
+        <p><strong>URL:</strong> <a href="{{ video.url }}" target="_blank">{{ video.url }}</a></p>
+        
+        <!-- Show notes if they exist -->
+        {% if video.notes %}
+            <p><strong>Notes:</strong></p>
+            <p>{{ video.notes }}</p>
+        {% else %}
+            <p><em>No notes for this video</em></p>
+        {% endif %}
+    </div>
+    
+    <!-- Delete button with JavaScript confirmation -->
+    <form method="POST" action="{% url 'delete_video' video.pk %}" id="delete-form">
+        {% csrf_token %}
+        <button type="button" id="delete-button" onclick="confirmDelete()">Delete Video</button>
+    </form>
+</div>
+
+<!-- JavaScript for delete confirmation -->
+<script>
+    function confirmDelete() {
+        // Ask user to confirm deletion
+        if (confirm('Are you sure you want to delete "{{ video.name }}"?')) {
+            // If confirmed, submit the delete form
+            document.getElementById('delete-form').submit();
+        }
+    }
+</script>
+
+{% endblock %}
